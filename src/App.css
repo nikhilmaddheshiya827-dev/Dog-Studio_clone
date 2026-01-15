@@ -1,0 +1,282 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Bebas+Neue&family=Boldonse&family=Bungee+Spice&family=Cousine:ital,wght@0,400;0,700;1,400;1,700&family=Croissant+One&family=Cutive+Mono&family=Dancing+Script:wght@400..700&family=Edu+NSW+ACT+Cursive:wght@400..700&family=Exo+2:ital,wght@0,100..900;1,100..900&family=Federant&family=Google+Sans+Code:ital,wght@0,300..800;1,300..800&family=Josefin+Sans:ital,wght@0,100..700;1,100..700&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Libertinus+Mono&family=Libre+Baskerville:ital,wght@0,400..700;1,400..700&family=Merriweather:opsz,wdth,wght@18..144,87,361&family=Montserrat:ital,wght@0,900;1,900&family=Noto+Serif+Dives+Akuru&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Oswald:wght@200..700&family=Pacifico&family=Parastoo:wght@400..700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&family=Ubuntu+Mono:ital,wght@0,400;0,700;1,400;1,700&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&family=Zalando+Sans:ital,wght@0,200..900;1,200..900&display=swap');
+
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "poppins", sans-serif;
+}
+html,body, #root{
+  width: 100%;
+  background-color: black;
+  color: whitesmoke;
+}
+main{
+  position: relative;
+}
+#canvas-elem::after{
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  background-image: url(/background-1.png);
+  background-repeat: no-repeat;
+  background-size: cover;
+  transition: all 0.3s linear;
+}
+section{
+  width: 100%;
+  min-height: 100vh;
+  z-index: 10;
+}
+#section-1{
+  --gap: 4vw;
+  position: relative;
+  nav{
+    display: flex;
+    padding: 1vh 2vw;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 2vh;
+    .nav-elem{
+      width: 27vw;
+      padding: 0.5vh 1vw;
+    text-align: right;
+      font-size: 3.2vw;
+      
+      svg{
+        max-width: 20vw;
+        width: 100%;
+        height: 100%;
+        margin-right: 5vw;
+      }
+    }
+  .nav-elem:nth-child(2){
+    i{
+      color: red;
+    }
+  }
+  }
+.mid{
+  width: 100%;
+  height: 55vh;
+  display: flex;
+  gap: var(--gap);
+  
+  .mid-left{
+    width: 50%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: right;
+    text-align: right;
+    
+    h1{
+      font-size: 10.5vw;
+    line-height: 10vw;
+      font-family: "Libre Baskerville", serif;
+    }
+  }
+  .mid-right{
+    width: 50%;
+    height: 100%;
+  }
+}
+.bottom{
+  width: 100%;
+  height: 40vh;
+  display: flex;
+  gap: var(--gap);
+  
+  .bottom-left{
+    width: 50%;
+    height: 100%;
+  }
+  .bottom-right{
+    width: 50%;
+    height: 100%;
+    padding-right: 12vw;
+    
+    h5{
+      font-size: 2.4vw;
+      padding-bottom: 2vw;
+    }
+    p{
+      color: #aceeff47;
+    }
+    .bot-rbot{
+      width: 100%;
+      padding: 1vh 0.5vw;
+      display: flex;
+      align-self: center;
+      justify-content: space-between;
+      
+      a{
+        color: whitesmoke;
+        text-decoration: none;
+        
+      }
+    }
+  }
+}
+
+.first-line{
+  width: 35rem;
+  height: 1px;
+  background-color: #ff000069;
+  position: absolute;
+  transform: rotate(45deg) translate(-40rem ,-40rem);
+}
+.second-line{
+  width: 25rem;
+  height: 1px;
+  background-color: #ff000069;
+  position: absolute;
+  transform: rotate(-45deg) translate(75rem, -27rem);
+}
+
+}
+
+#section-2{
+  min-height: 70vh;
+  padding-left: 10vw;
+  position: relative;
+  .tittles{
+    width: 100%;
+    min-height: 63vh;
+    margin-block: 3rem;
+    
+    .tittle{
+      width: 100%;
+      padding: 2vh 0vw;
+      display: flex;
+      align-content: center;
+      line-height: 5rem;
+      opacity: 0.3;
+      margin-top: 3vw;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      
+      h1{
+        padding-left: 4vw;
+        font-size: 4.2rem;
+        font-weight: 100;
+      }
+    }
+    
+    .tittle:hover{
+      opacity: 1;
+    }
+  }
+}
+
+main:has(#section-2 .tittle:hover) #canvas-elem::after{
+  opacity: 0;
+}
+.images{
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  
+  img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    transition: all 0.3s linear;
+  }
+}
+
+main:has(#section-2 .tittle[img-tittle="tommorowland"]:hover) .images #tommorowland{
+  opacity: 1;
+  background-color: #031c57;
+}
+main:has(#section-2 .tittle[img-tittle="navy-pier"]:hover) .images #navy-pier{
+  opacity: 1;
+  background-color: #000e30;
+}
+main:has(#section-2 .tittle[img-tittle="msi-chicago"]:hover) .images #msi-chicago{
+  opacity: 1;
+  background-color: #031c57;
+}
+main:has(#section-2 .tittle[img-tittle="phone"]:hover) .images #phone{
+  opacity: 1;
+  background-color: #0018548a;
+}
+main:has(#section-2 .tittle[img-tittle="kikk"]:hover) .images #kikk{
+  opacity: 1;
+  background-color: #112592c3;
+}
+main:has(#section-2 .tittle[img-tittle="kennedy"]:hover) .images #kennedy{
+  opacity: 1;
+  background-color: #031c57;
+}
+main:has(#section-2 .tittle[img-tittle="opera"]:hover) .images #opera{
+  opacity: 1;
+  background-color: #9e0d0dc3;
+}
+
+
+
+#section-3{
+  padding-block: 15rem;
+  position: relative;
+  min-height: 50vh;
+    z-index: 1;
+    isolation: isolate;
+  .sec3-top{
+    width: 100%;
+    padding: 11rem 0;
+    display: flex;
+    padding-left: 4vw;
+    
+    h3{
+    font-size: 6vw;
+    font-family: "Libre Baskerville", serif;
+    letter-spacing: -2px;
+    }
+
+  }
+
+}
+
+#section-4{
+  width: 100%;
+  min-height: 50vh;
+  position: relative;
+    .sec3-bottom{
+    width: 100%;
+    display: flex;
+    padding: 3vh 0vw;
+    padding-right: 5vw;
+    
+    .s3bottom-left{
+      width: 35%;
+      height: 100%;
+    }
+    .s3bottom-right{
+      width: 65%;
+      height: 100%;
+      display: flex;
+      gap: 4vw;
+    
+      align-items: flex-start;
+      justify-content: space-between;
+      
+      p{
+        font-size: 2vw;
+        color: #9cb9ffac;
+        line-height: 3vw;
+      }
+    }
+  }
+}
