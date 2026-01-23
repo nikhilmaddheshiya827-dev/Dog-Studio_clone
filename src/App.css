@@ -280,3 +280,20 @@ main:has(#section-2 .tittle[img-tittle="opera"]:hover) .images #opera{
     }
   }
 }
+
+.audioBtn{
+  position: fixed;
+  padding: 1vw 1vw;
+  background: transparent;
+  bottom: 2%;
+  right: 2%;
+  z-index: 99999999;
+  border: 1px solid #b3b3b3;
+  cursor: pointer;
+  border-radius: 50%;
+  
+  .icons{
+    font-size: 4vw;
+    color: #fff;
+  }
+}

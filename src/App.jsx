@@ -1,13 +1,51 @@
+import { useEffect, useRef, useState } from "react"; 
 import Wolf from './Components/wolf.jsx'
 import './App.css'
 import { Canvas } from '@react-three/fiber' 
+import { Howl, Howler } from "howler";
+import bgmSrc from "./assets/Bgm.mp3";
+import { IoVolumeMute } from "react-icons/io5";
+import { VscUnmute } from "react-icons/vsc";
 
 function App() {
   
+  const bgmRef = useRef(null);
+  const [started, setStarted] = useState(false);
+  const [muted, setMuted] = useState(false);
+
+  // Create Howl only once
+  useEffect(() => {
+    bgmRef.current = new Howl({
+      src: [bgmSrc],
+      loop: true,      // 🔁 infinite
+      volume: 0.04     // 🔉 soft
+    });
+
+    return () => {
+      bgmRef.current?.unload();
+    };
+  }, []);
+
+  const startBgm = () => {
+    if (!started) {
+      bgmRef.current.play();
+      setStarted(true);
+    }
+  };
+    
+
+  const toggleMute = () => {
+    Howler.mute(!muted);
+    setMuted(!muted);
+  };
 
   return (
     <> 
-    <main>
+    <main onClick={startBgm} className="app">
+     <button onClick={toggleMute} className="audioBtn">
+        {muted ? <IoVolumeMute className="mutes icons"/> : <VscUnmute className="unmutes icons"/> }
+      </button>
+      
       <div className="images">
         <img src="/tommorowland.png" id="tommorowland"/>
         <img src="/navy-pier.png" id="navy-pier"/>
@@ -142,6 +180,7 @@ Our strong focus on producing <br/> high quality & emotional <br/> brandings, di
       </div>
     </section>
     
+      
     </main>
     </>
   )
